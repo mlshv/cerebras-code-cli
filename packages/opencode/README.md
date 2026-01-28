@@ -5,13 +5,13 @@ The fastest AI coding assistant, powered by Cerebras inference.
 ## Install
 
 ```bash
-npm install -g cerebras-cli
+bun install -g cerebras-cli
 ```
 
 ## Run
 
 ```bash
-cerebras-cli
+ccc
 ```
 
 ## Get Your API Key
