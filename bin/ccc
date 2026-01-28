@@ -1,12 +1,22 @@
 #!/usr/bin/env bun
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
+import { spawnSync } from "child_process";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-// Run the main entry point with --conditions=browser flag
-process.argv.splice(1, 1, "--conditions=browser", join(__dirname, "../packages/opencode/src/index.ts"));
+const packageDir = join(__dirname, "../packages/opencode");
+const entryPoint = join(packageDir, "src/index.ts");
 
-// Import and run the actual CLI
-await import(join(__dirname, "../packages/opencode/src/index.ts"));
+// Re-execute with --conditions=browser flag
+const result = spawnSync(
+  "bun",
+  ["run", "--conditions=browser", entryPoint, ...process.argv.slice(2)],
+  {
+    cwd: packageDir,
+    stdio: "inherit",
+  }
+);
+
+process.exit(result.status ?? 0);

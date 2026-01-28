@@ -1,9 +1,22 @@
 #!/usr/bin/env bun
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
+import { spawnSync } from "child_process";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-// Import and run the CLI with --conditions=browser
-await import(join(__dirname, "../src/index.ts"));
+const packageDir = join(__dirname, "..");
+const entryPoint = join(packageDir, "src/index.ts");
+
+// Re-execute with --conditions=browser flag
+const result = spawnSync(
+  "bun",
+  ["run", "--conditions=browser", entryPoint, ...process.argv.slice(2)],
+  {
+    cwd: packageDir,
+    stdio: "inherit",
+  }
+);
+
+process.exit(result.status ?? 0);
