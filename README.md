@@ -18,15 +18,48 @@
 
 ## Installation
 
+### Global Installation (Recommended)
+
+Install globally to use the `ccc` command anywhere:
+
+```bash
+# Clone the repository
+git clone https://github.com/kevint-cerebras/cerebras-code-cli.git
+cd cerebras-code-cli
+
+# Install dependencies
+bun install
+
+# Link globally
+bun link
+```
+
+**Add to PATH** (if not already):
+
+```bash
+# For zsh (macOS default)
+echo 'export PATH="$HOME/.bun/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+
+# For bash
+echo 'export PATH="$HOME/.bun/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+```
+
+Now you can use `ccc` from anywhere:
+
+```bash
+ccc
+```
+
+### Development Mode
+
+For local development without global installation:
+
 ```bash
 git clone https://github.com/kevint-cerebras/cerebras-code-cli.git
 cd cerebras-code-cli
 bun install
-```
-
-## Usage
-
-```bash
 bun dev
 ```
 
